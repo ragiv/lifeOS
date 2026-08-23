@@ -1,0 +1,66 @@
+name: Architecture Decision Proposal
+description: Propose an architectural change, new library, or ADR for LifeOS
+title: "[ARCH]: "
+labels: ["architecture", "rfc"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this issue template to propose architectural enhancements or modifications to LifeOS before implementation.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What architectural challenge or limitation are we addressing?
+      placeholder: "We need a standard caching strategy for heavy monthly aggregation queries on the dashboard."
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Current system state, constraints, and relevant product roadmap phase.
+      placeholder: "PostgreSQL monthly expense calculation P95 latency is approaching our 500ms limit under high mock loads."
+    validations:
+      required: true
+
+  - type: textarea
+    id: options
+    attributes:
+      label: Options Considered
+      description: Alternative solutions or technologies evaluated.
+      placeholder: |
+        1. In-memory Redis caching
+        2. PostgreSQL Materialized Views refreshed on schedule
+        3. Application-level LRU caching
+    validations:
+      required: true
+
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Recommendation & Proposed Decision
+      description: Which option is recommended and why?
+      placeholder: "Option 2 (PostgreSQL Materialized Views) as it requires no new infrastructure components for MVP."
+    validations:
+      required: true
+
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Trade-offs & Consequences
+      description: What are the positives and negative implications?
+      placeholder: "Positive: Low operational complexity. Negative: Data may have a 5-minute refresh lag."
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: System Impact
+      description: Which services, databases, or documentation (ADRs) are affected?
+      placeholder: "Requires ADR-007, changes to `database/postgres/`, and updates to `docs/03-architecture/data-architecture.md`."
+    validations:
+      required: true

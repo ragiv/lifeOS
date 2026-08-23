@@ -1,0 +1,69 @@
+name: Bug Report
+description: Report an error, unexpected behavior, or defect in LifeOS
+title: "[BUG]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue! Please provide detailed information to help us reproduce and resolve it.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of what the bug is.
+      placeholder: "When creating an expense with decimals, the frontend rounds down incorrectly."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: Exact sequential steps to trigger the bug.
+      placeholder: |
+        1. Go to '/expenses'
+        2. Click 'Add Expense'
+        3. Enter Amount '12.99'
+        4. Click 'Save'
+        5. Observe displayed total
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected Behavior
+      description: What should have happened.
+      placeholder: "The expense should save and display as $12.99."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: Actual Behavior
+      description: What actually happened.
+      placeholder: "The expense displays as $12.00."
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Browser version, Node version, Python version, etc.
+      placeholder: "Windows 11, Chrome 124, FastAPI backend 0.110.0"
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Stack Traces
+      description: Paste relevant terminal logs, browser console output, or error responses.
+      placeholder: "Paste logs here..."
+      render: shell
+    validations:
+      required: false

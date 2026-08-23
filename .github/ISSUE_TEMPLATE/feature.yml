@@ -1,0 +1,70 @@
+name: Feature Request
+description: Propose a new user story or functional capability for LifeOS
+title: "[FEAT]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a new feature for LifeOS. Please fill out the sections below following our engineering standards.
+
+  - type: textarea
+    id: user-story
+    attributes:
+      label: User Story
+      description: Format as "As a [role], I want to [action], so that [benefit]".
+      placeholder: "As a user, I want to create recurring bills, so that I don't have to re-enter them every month."
+    validations:
+      required: true
+
+  - type: textarea
+    id: business-value
+    attributes:
+      label: Business Value
+      description: Why is this important for the user or product?
+      placeholder: "Reduces user effort, prevents missed bill payments, increases platform retention."
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Gherkin or bulleted acceptance scenarios.
+      placeholder: |
+        - Given an active bill, When marked as recurring, Then future bill instances are scheduled.
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: technical-notes
+    attributes:
+      label: Technical Notes
+      description: Architectural considerations, affected layers (Next.js / FastAPI / PostgreSQL / MongoDB).
+      placeholder: "Requires new column in PostgreSQL `bills` table and updated Pydantic validation schema."
+    validations:
+      required: false
+
+  - type: textarea
+    id: testing-requirements
+    attributes:
+      label: Testing Requirements
+      description: Unit, integration, or E2E tests needed to validate this feature.
+      placeholder: "Unit test for recurrence calculator, API integration test for bill creation endpoint."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: dod-checklist
+    attributes:
+      label: Definition of Done Alignment
+      options:
+        - label: Requirements and User Story documented
+          required: true
+        - label: Architecture & ADR reviewed
+          required: true
+        - label: Unit & Integration tests planned
+          required: true
+        - label: Security & user data isolation considered
+          required: true
